@@ -64,6 +64,7 @@ const Navbar = () => {
 
           {user ? (
             <>
+              <Link href="/dashboard" className="text-sm font-medium text-gray-300 transition hover:text-white">Dashboard</Link>
               <Avatar user={user} />
 
               <button
