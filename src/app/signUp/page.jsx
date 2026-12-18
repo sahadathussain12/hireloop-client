@@ -22,6 +22,7 @@ export default function SignupPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    role: "seeker",
     password: "",
   });
 
@@ -41,6 +42,7 @@ export default function SignupPage() {
       const { error } = await authClient.signUp.email({
         name: formData.name,
         email: formData.email,
+        role: formData.role,
         password: formData.password,
       });
 
@@ -54,6 +56,7 @@ export default function SignupPage() {
       setFormData({
         name: "",
         email: "",
+        role: "seeker",
         password: "",
       });
 
@@ -167,6 +170,15 @@ export default function SignupPage() {
             </div>
           </div>
 
+          {/* Role */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">I am a</label>
+            <select name="role" value={formData.role} onChange={handleChange} className={inputClass}>
+              <option value="seeker">Job Seeker</option>
+              <option value="recruiter">Recruiter / Employer</option>
+            </select>
+          </div>
+
           {/* Submit Button */}
           <button
             type="submit"
@@ -181,7 +193,7 @@ export default function SignupPage() {
         <p className="mt-6 text-center text-sm text-gray-400">
           Already have an account?{" "}
           <Link
-            href="/login"
+            href="/signIn"
             className="font-semibold text-blue-400 hover:text-blue-300"
           >
             Login

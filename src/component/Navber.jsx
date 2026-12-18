@@ -83,7 +83,7 @@ const Navbar = () => {
               </Link>
 
               <Link
-                href="/register"
+                href="/signUp"
                 className="rounded-lg bg-[#6254ff] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#5142ed]"
               >
                 Get Started
@@ -151,7 +151,7 @@ const Navbar = () => {
 
                 <li>
                   <Link
-                    href="/register"
+                    href="/signUp"
                     onClick={() => setIsOpen(false)}
                     className="block rounded-lg bg-[#6254ff] px-5 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#5142ed]"
                   >
