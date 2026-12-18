@@ -1,9 +1,25 @@
 @import "tailwindcss";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
 
+@custom-variant dark (&:where(.dark, .dark *));
 
 *, *::before, *::after {
   text-decoration: none !important;
   text-decoration-line: none !important;
   border-bottom: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f6f7fb;
+  color: #111827;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+  background-color: #0a0a0a;
+  color: #ffffff;
 }

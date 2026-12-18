@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { apiFetch, demoCompanies } from "@/lib/api";
 
 const INDUSTRIES = ["All", "Fintech", "AI", "Developer Tools", "E-Commerce", "Healthcare", "Education"];
@@ -24,13 +25,13 @@ export default function CompaniesPage() {
       </div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {companies.map((c) => (
-          <div key={c._id} className="rounded-2xl border border-gray-800 bg-gray-900 p-6">
+          <Link key={c._id} href={`/companies/${c._id}`} className="rounded-2xl border border-gray-800 bg-gray-900 p-6 transition hover:border-[#6254ff]">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#6254ff] text-xl font-bold">{c.name?.charAt(0)}</div>
             <h2 className="mt-4 text-lg font-semibold">{c.name}</h2>
             <p className="text-sm text-gray-400">{c.industry} · {c.location}</p>
             <p className="mt-2 text-sm text-gray-400">{c.description}</p>
             <p className="mt-4 text-sm text-[#a59cff]">{c.employeeCount} employees · {c.openJobs ?? 0} open jobs</p>
-          </div>
+          </Link>
         ))}
       </div>
       {companies.length === 0 && <p className="mt-8 text-gray-400">No companies found.</p>}

@@ -44,6 +44,7 @@ export default function ManageJobsPage() {
                 <td className="p-4"><span className="rounded-full bg-[#6254ff]/20 px-3 py-1 text-xs capitalize text-[#a59cff]">{job.status}</span></td>
                 <td className="p-4 text-gray-400">{job.createdAt ? new Date(job.createdAt).toLocaleDateString() : "-"}</td>
                 <td className="p-4"><div className="flex flex-wrap gap-3">
+                  <Link href={`/dashboard/recruiter/jobs/${job._id}/edit`} className="text-[#a59cff]">Edit</Link>
                   <Link href={`/dashboard/jobs/${job._id}/applicants`} className="text-[#a59cff]">View Applicants</Link>
                   <button onClick={() => toggleStatus(job)} className="text-gray-300">{job.status === "active" ? "Close" : "Reopen"}</button>
                   <button onClick={() => remove(job)} className="text-red-400">Delete</button>
