@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
 import { apiFetch, SEEKER_PLANS, RECRUITER_PLANS } from "@/lib/api";
@@ -14,6 +14,7 @@ export default function BillingPage({ role }) {
   const [payments, setPayments] = useState([]);
   const [usage, setUsage] = useState(0);
   const [loadingPlan, setLoadingPlan] = useState("");
+  const verifiedRef = useRef(false);
   const plans = role === "recruiter" ? RECRUITER_PLANS : SEEKER_PLANS;
   const plan = user?.plan || "free";
   const usageLabel = role === "recruiter" ? "Active job posts" : "Applications used";
@@ -36,14 +37,23 @@ export default function BillingPage({ role }) {
     const status = searchParams.get("payment");
     const sessionId = searchParams.get("session_id");
     if (status === "success" && sessionId) {
+      if (verifiedRef.current) return;
+      verifiedRef.current = true;
       apiFetch(`/api/stripe/verify-session/${sessionId}`)
         .then((d) => {
           if (d.paid) { toast.success(`Payment successful! ${d.plan} plan activated.`); loadPayments(); }
           else toast.error("Payment not completed yet.");
         })
-        .catch((e) => toast.error(e.message));
+        .catch((e) => toast.error(e.message))
+        .finally(() => {
+          // URL theke payment/session_id muche felo, refresh-e abar toast asbe na
+          window.history.replaceState(null, "", window.location.pathname);
+        });
     } else if (status === "cancelled") {
+      if (verifiedRef.current) return;
+      verifiedRef.current = true;
       toast.info("Payment cancelled.");
+      window.history.replaceState(null, "", window.location.pathname);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
